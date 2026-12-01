@@ -43,6 +43,18 @@ g++ -std=c++17 -O2 $sources -o maze.exe
 
 Оба генератора строят связный лабиринт без циклов. При сравнении поисков программа показывает время, число обработанных клеток и длину найденного пути.
 
+## Автотесты
+
+После `git push` GitHub Actions собирает программу и запускает тесты. Результат виден во вкладке **Actions**. Тесты проверяют, что оба генератора строят связный лабиринт без циклов, а BFS и A* находят кратчайший путь.
+
+Чтобы запустить тесты вручную в PowerShell:
+
+```powershell
+$sources = Get-ChildItem src/model,src/generation,src/search -Filter *.cpp | ForEach-Object FullName
+g++ -std=c++17 -Wall -Wextra -pedantic -I src tests/maze_tests.cpp $sources -o maze_tests.exe
+.\maze_tests.exe
+```
+
 ## Переключение версий
 
 В ветке `main` лежит версия с одним исходником. Для переключения в локальной копии:
